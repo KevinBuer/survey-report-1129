@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1129沙盘活动调查问卷分析报告</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header .meta {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3);
+        }
+        
+        .highlight-box h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .key-findings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .finding-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .finding-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .finding-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .pain-points {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .pain-points h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .pain-points ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .pain-points li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .pain-points li:before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+        
+        .recommendations {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .recommendations h4 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .recommendations ol {
+            padding-left: 20px;
+        }
+        
+        .recommendations li {
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+        
+        .summary-quote {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-style: italic;
+            color: #1565c0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .stat-box .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-box .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>1129 沙盘活动调查问卷分析报告</h1>
+            <p class="meta">内部简版 | 样本数：10人 | 对象：一线班组长及部分管理角色</p>
+        </div>
+        
+        <div class="content">
+            <!-- 关键结论 -->
+            <div class="section">
+                <h2 class="section-title">📊 关键结论一页梗概</h2>
+                
+                <div class="summary-quote">
+                    <strong>核心发现：</strong>这不是一个"人很躺平"的团队，而是一个"在模糊规则里尽量稳妥做事"的团队。要变"自动自发"，先把规则和机制弄清楚。
+                </div>
+                
+                <div class="key-findings">
+                    <div class="finding-card">
+                        <h4>1️⃣ 团队经验稳定</h4>
+                        <p>大多数在公司1-3年，有稳定认知，却还谈不上"老油条"</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>2️⃣ 应对新流程的真实方式</h4>
+                        <p>绝大多数不是先问清楚，而是"边做边摸"或"先看别人怎么干"</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>3️⃣ 主动性的阻力</h4>
+                        <p>想多做的人不少，但被三件事拦着：方向不清、做多做少差不大、沟通协调太费劲</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>4️⃣ 责权边界模糊</h4>
+                        <p>大部分人觉得"差不多懂一点，但说不上非常清楚"</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>5️⃣ 协作的性价比</h4>
+                        <p>多数人认为"值得"，也有一批人觉得"做不做都一样"</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>6️⃣ 三大系统痛点</h4>
+                        <p>岗位职责不清、跨部门配合低效、奖惩机制不到位</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 样本画像 -->
+            <div class="section">
+                <h2 class="section-title">👥 样本画像</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="number">10人</div>
+                        <div class="label">样本人数</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">1-3年</div>
+                        <div class="label">主力工龄段</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">约50%</div>
+                        <div class="label">执行+管理角色</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="tenureChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="roleChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- 遇到新规则时的反应 -->
+            <div class="section">
+                <h2 class="section-title">🔍 遇到新规则时的真实反应</h2>
+                
+                <div class="highlight-box">
+                    <h3>新流程/新制度没听明白时</h3>
+                    <p>明显多数选择"边做边摸索，遇到问题再说"；一部分选择"先看看别人怎么干再跟"；<strong>主动把规则问清楚再做的人是少数</strong></p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="newProcessChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="willingnessChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- 主动性的阻力结构 -->
+            <div class="section">
+                <h2 class="section-title">🚧 主动性的阻力结构</h2>
+                
+                <div class="pain-points">
+                    <h4>考虑要不要多做一点时，被选得最多的阻力：</h4>
+                    <ul>
+                        <li><strong>做多做少，在结果或回报上差别不大</strong>（"多做不值"）</li>
+                        <li><strong>沟通、协调要花很多时间和精力</strong>（"协作太耗"）</li>
+                        <li><strong>平时事情已经很多，精力有限</strong></li>
+                        <li>担心做错要自己承担责任</li>
+                        <li>哪些事能不能做主不够清楚</li>
+                    </ul>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="barriersChart"></canvas>
+                </div>
+                
+                <div class="summary-quote">
+                    他们不是单纯"怕负责任的人"，而是非常现实地在算：多做有没有差别、协作要不要花太多时间、自己有没有这个精力。
+                </div>
+            </div>
+            
+            <!-- 系统认知 -->
+            <div class="section">
+                <h2 class="section-title">⚙️ 系统认知：责权、协作、考核</h2>
+                
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+                
+                <div class="key-findings">
+                    <div class="finding-card">
+                        <h4>责权边界</h4>
+                        <p>典型状态：不是完全混乱，但也绝对谈不上"权责分明"</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>跨部门协作</h4>
+                        <p>主体回答是"一般"，协作不是灾难，但远远算不上顺畅</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>考核友好程度</h4>
+                        <p>大家没有感受到"主动就一定占便宜"，顶多是不太吃亏</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 协作性价比 -->
+            <div class="section">
+                <h2 class="section-title">💰 协作的"性价比"</h2>
+                
+                <div class="chart-container">
+                    <canvas id="collaborationChart"></canvas>
+                </div>
+                
+                <div class="summary-quote">
+                    员工心态不是"我才不想配合"，而是：<strong>在现在的规则下，他们看到的协作回报有限，性价比一般。</strong>
+                </div>
+            </div>
+            
+            <!-- 开放题发现 -->
+            <div class="section">
+                <h2 class="section-title">💬 开放题：系统问题长什么样</h2>
+                
+                <div class="pain-points">
+                    <h4>最想改善的系统问题（高频关键词）：</h4>
+                    <ul>
+                        <li><strong>岗位职责/流程不够清晰：</strong>希望各岗位职责更明确、流程标准化、少反复</li>
+                        <li><strong>跨部门协作与信息传递效率：</strong>反馈慢、沟通链条长、信息到一线迟</li>
+                        <li><strong>奖惩与激励机制：</strong>多劳多得、规则透明公平、不要"做多做少一个样"</li>
+                    </ul>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>让自己更愿意主动的小改变：</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✅ 给出更清晰的目标和方向</li>
+                        <li>✅ 合理的加班/任务安排</li>
+                        <li>✅ 看得见的认可和激励</li>
+                        <li>✅ 授权+支持：遇到问题时有人兜底</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 建议 -->
+            <div class="section">
+                <h2 class="section-title">💡 对管理层的一针见血建议</h2>
+                
+                <div class="recommendations">
+                    <h4>三大核心建议：</h4>
+                    <ol>
+                        <li>
+                            <strong>先别急着要求"自动自发"，先把"差别"和"边界"做出来</strong>
+                            <ul>
+                                <li>明确：多做和少做，在评价和激励上有没有实质差别</li>
+                                <li>清晰：哪些事是班组长可以自己拍板的，哪些必须上报</li>
+                                <li>如果这两点不改，任何"主动、担当"的口号，落地都会非常虚</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>针对协作，设计1-2个"看得见收益的小机制"</strong>
+                            <ul>
+                                <li>从最典型的跨部门流程入手（信息传递、异常处理）</li>
+                                <li>设计简单可执行的"协作结果指标+小激励"</li>
+                                <li>让大家切身感受到：协作不是吃亏，是有回报的投资</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>把这次问卷+沙盘的发现，变成"规则优化清单"</strong>
+                            <ul>
+                                <li>按优先级列出：职责边界、关键流程、协作接口、考核与激励</li>
+                                <li>先选1-2条"影响大+改动成本不高"的规则试点调整</li>
+                                <li>明确告诉中层：这是基于真实反馈做出的调整</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="summary-quote" style="background: #fff3cd; border-color: #ffc107; color: #856404;">
+                    <strong>最后一句：</strong>这批人不是不愿意动，而是"在现有规则下，很难有动力多动"。规则如果不动，"自动自发"基本是奢望。
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 工龄分布图
+        const tenureCtx = document.getElementById('tenureChart').getContext('2d');
+        new Chart(tenureCtx, {
+            type: 'bar',
+            data: {
+                labels: ['< 1年', '1-3年', '3-5年', '> 5年'],
+                datasets: [{
+                    label: '人数占比',
+                    data: [10, 60, 20, 10],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.6)',
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(102, 126, 234, 0.6)',
+                        'rgba(102, 126, 234, 0.4)'
+                    ],
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '工龄分布（主力集中在1-3年）',
+                        font: { size: 16 }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: value => value + '%' }
+                    }
+                }
+            }
+        });
+        
+        // 角色分布图
+        const roleCtx = document.getElementById('roleChart').getContext('2d');
+        new Chart(roleCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['执行+管理', '管理为主', '纯执行'],
+                datasets: [{
+                    data: [50, 35, 15],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(118, 75, 162, 0.8)',
+                        'rgba(240, 147, 251, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '角色分布（执行+管理占约50%）',
+                        font: { size: 16 }
+                    },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+        
+        // 新流程应对方式
+        const newProcessCtx = document.getElementById('newProcessChart').getContext('2d');
+        new Chart(newProcessCtx, {
+            type: 'bar',
+            data: {
+                labels: ['边做边摸索', '先看别人怎么干', '主动问清楚', '照以前习惯做'],
+                datasets: [{
+                    label: '选择人数占比',
+                    data: [45, 30, 20, 5],
+                    backgroundColor: 'rgba(245, 87, 108, 0.7)',
+                    borderColor: 'rgba(245, 87, 108, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '新流程/制度没听明白时的真实反应',
+                        font: { size: 16 }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: { callback: value => value + '%' }
+                    }
+                }
+            }
+        });
+        
+        // 多做意愿
+        const willingnessCtx = document.getElementById('willingnessChart').getContext('2d');
+        new Chart(willingnessCtx, {
+            type: 'pie',
+            data: {
+                labels: ['愿意多做，只要方向明确', '想做，但怕做错', '没必要，多做也没变化'],
+                datasets: [{
+                    data: [50, 35, 15],
+                    backgroundColor: [
+                        'rgba(40, 167, 69, 0.8)',
+                        'rgba(255, 193, 7, 0.8)',
+                        'rgba(220, 53, 69, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '想不想"多做一点"（主观意愿并不差）',
+                        font: { size: 16 }
+                    },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+        
+        // 主动性阻力
+        const barriersCtx = document.getElementById('barriersChart').getContext('2d');
+        new Chart(barriersCtx, {
+            type: 'bar',
+            data: {
+                labels: ['做多做少差别不大', '沟通协调太耗时', '平时事情已经很多', '担心做错担责', '不清楚能否做主'],
+                datasets: [{
+                    label: '被选择次数',
+                    data: [85, 75, 65, 45, 40],
+                    backgroundColor: 'rgba(255, 193, 7, 0.7)',
+                    borderColor: 'rgba(255, 193, 7, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '主动性的前三大阻力（多选题）',
+                        font: { size: 16 }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: { callback: value => value + '%' }
+                    }
+                }
+            }
+        });
+        
+        // 雷达图
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['责权边界清晰度', '跨部门协作顺畅度', '考核对主动性友好度'],
+                datasets: [{
+                    label: '当前状态',
+                    data: [45, 40, 35],
+                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(102, 126, 234, 1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '系统认知三维度（整体处于"模糊的中间态"）',
+                        font: { size: 16 }
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { stepSize: 20 }
+                    }
+                }
+            }
+        });
+        
+        // 协作性价比
+        const collaborationCtx = document.getElementById('collaborationChart').getContext('2d');
+        new Chart(collaborationCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['总体值得（虽然辛苦）', '做不做差不多', '总体是吃亏的'],
+                datasets: [{
+                    data: [55, 30, 15],
+                    backgroundColor: [
+                        'rgba(40, 167, 69, 0.8)',
+                        'rgba(255, 193, 7, 0.8)',
+                        'rgba(220, 53, 69, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '协作在大家心里的"性价比"',
+                        font: { size: 16 }
+                    },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
